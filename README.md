@@ -1,24 +1,47 @@
-# GSI项目的垫脚石
+# lineage_iflytek_ud710
 
-# 0x00 项目介绍
+LineageOS device trees for iFLYTEK learning tablets with the UNISOC UD710 platform
+(Android 9). The trees are split into per-batch branches.
 
-本项目统合了科大讯飞学习机展讯机型（基于ud710芯片和Android9底层系统）chip1和chip2芯片的LineageOS设备树（使用[dumpyara](https://github.com/AndroidDumps/dumpyara)和[aospdtgen](https://github.com/sebaubuntu-python/aospdtgen)生成），但Chip0因为GSI适配性较强（除x3pro以外几乎都可以开a11-13的GSI，bvN）而用不着。
+English | [简体中文](README.zh-CN.md)
 
-除设备树以外，本项目还将详细列出各展讯科大机型（包括ums9620机型，ums312机型和ud710机型）的详情信息（打算在本项目Wiki板块搞，但估计得2-3周以后吧）
+| Branch | Derived from | Devices |
+| --- | --- | --- |
+| `chip1` | T10 FOTA | Retail T10, T20; classroom C8 series |
+| `chip2` | A10 FOTA | Retail S series, P series (except P30 5G), Q series (except Q10) |
 
-另外，欢迎各位大佬开Issue，提PR！
+Chip0 devices boot Android 11-13 GSIs directly (X3 Pro excepted), so they have no tree here.
 
-联系我们（QQ）：欢迎加入群聊【IFLYTEK-LEAKING】1034226525，或者联系mc2681820773@163.com / restcgj@qq.com （都可以回消息，第二个是备用转接）
-# 0x01 使用方法
+## Usage
 
-Chip1机型：
+Clone the branch for your device into the matching device path:
 
-```shell
-git clone https://github.com/KawaiiSparkle/lineage_iflytek_ud710 -b chip1
+```bash
+# chip1 -> device/sprd/ud710_2h10
+git clone -b chip1 https://github.com/KawaiiSparkle/lineage_iflytek_ud710 device/sprd/ud710_2h10
+
+# chip2 -> device/sprd/tx20
+git clone -b chip2 https://github.com/KawaiiSparkle/lineage_iflytek_ud710 device/sprd/tx20
 ```
 
-Chip2机型：
+Then build with your LineageOS tree as usual:
 
-```shell
-git clone https://github.com/KawaiiSparkle/lineage_iflytek_ud710 -b chip2
+```bash
+source build/envsetup.sh
+lunch lineage_ud710_2h10-userdebug    # or lineage_tx20-userdebug
+mka systemimage
 ```
+
+The trees were generated with [aospdtgen](https://github.com/sebaubuntu-python/aospdtgen)
+from dumps made with [dumpyara](https://github.com/AndroidDumps/dumpyara).
+
+## Status
+
+Work in progress. Not every listed device has been tested. Issues and pull requests
+are welcome.
+
+Kernel and U-Boot sources: [iflytek/Kernel_OpenSource](https://github.com/iflytek/Kernel_OpenSource).
+
+## License
+
+Apache-2.0 (see the SPDX headers in each file).
